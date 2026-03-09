@@ -31,6 +31,11 @@ def get_student(id):
             return jsonify(student)
 
     return jsonify({"error": "Student not found"}), 404
+    @app.route("/students/search")
+def search_students():
+    query = request.args.get("name", "")
+    results = [s for s in students if query.lower() in s["name"].lower()]
+    return jsonify(results), 200
 
 if __name__ == '__main__':
     app.run(debug=True)
